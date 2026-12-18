@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LSEQ Bloc 1 · Rose Bloc — Ordre de passage</title>
+<style>
+  :root {
+    --fqme: #296845; --fqme-dark: #153423; --fqme-soft: #edf5f0;
+    --women: #be185d; --women-soft: #fdf2f8;
+    --men: #0369a1; --men-soft: #f0f9ff;
+    --wall-bg: #dcfce7; --wall-fg: #166534;
+    --chair-bg: #fef3c7; --chair-fg: #92400e;
+    --ink: #0f172a; --muted: #475569; --line: #e2e8f0; --bg: #f8fafc; --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0 0 56px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hero {
+    background: var(--fqme-dark); color: #fff;
+    padding: 18px 16px 20px; border-bottom: 4px solid var(--fqme);
+  }
+  .hero-in {
+    max-width: 1120px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .hero h1 { margin: 0 0 3px; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+  .hero .sub { font-size: 13px; color: #cbd5e1; }
+  .hero-act { display: flex; gap: 8px; align-items: center; }
+  .h-btn {
+    border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.1);
+    color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .h-btn:hover { background: rgba(255,255,255,0.2); }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 16px 14px 0; }
+
+  /* Search box: 1-second personal finder */
+  .search-box {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 12px 14px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+  }
+  .search-row { display: flex; gap: 10px; align-items: center; }
+  .search-inp {
+    flex: 1; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px 14px;
+    font-size: 15px; color: var(--ink); outline: none; background: #fff;
+  }
+  .search-inp:focus { border-color: var(--fqme); box-shadow: 0 0 0 3px rgba(41,104,69,0.14); }
+  .clear-btn {
+    border: 0; background: #f1f5f9; color: var(--muted); padding: 9px 12px;
+    border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer; display: none;
+  }
+  .my-results { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .my-card {
+    border: 1.5px solid var(--fqme); background: var(--fqme-soft);
+    border-radius: 12px; padding: 12px 14px;
+  }
+  .my-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .my-name { font-size: 17px; font-weight: 800; color: var(--fqme-dark); }
+  .my-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .my-steps {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px;
+  }
+  @media (max-width: 620px) { .my-steps { grid-template-columns: repeat(2, 1fr); } }
+  .my-step {
+    background: #fff; border: 1px solid #cbd5e1; border-radius: 8px;
+    padding: 6px 8px; text-align: center;
+  }
+  .my-step .t { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 800; color: var(--fqme-dark); }
+  .my-step .b { font-size: 14px; font-weight: 900; color: var(--ink); }
+  .my-cue { margin-top: 8px; font-size: 12.5px; color: #92400e; font-weight: 700; }
+
+  /* 4 Batch Summary Tabs */
+  .batch-tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px;
+  }
+  @media (max-width: 720px) { .batch-tabs { grid-template-columns: repeat(2, 1fr); } }
+  .btab {
+    text-align: left; background: var(--card); border: 1.5px solid var(--line);
+    border-radius: 12px; padding: 10px 12px; cursor: pointer; transition: all .12s;
+  }
+  .btab:hover { border-color: #94a3b8; }
+  .btab.active { border-color: var(--fqme); background: #fff; box-shadow: 0 0 0 2px rgba(41,104,69,0.18); }
+  .btab-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+  .btab-num { font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+  .btab-time { font-size: 17px; font-weight: 900; color: var(--ink); margin: 2px 0; }
+  .btab-sub { font-size: 11.5px; color: var(--muted); }
+
+  /* View Switcher */
+  .toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 14px;
+  }
+  .seg {
+    display: inline-flex; background: #e2e8f0; border-radius: 10px; padding: 3px; gap: 3px;
+  }
+  .seg button {
+    border: 0; background: transparent; padding: 7px 13px; border-radius: 8px;
+    font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer;
+  }
+  .seg button.active { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+  .all-toggle {
+    border: 1px solid #cbd5e1; background: #fff; color: var(--muted);
+    padding: 6px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .all-toggle.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* Badges */
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+  .p-os { background: #fef3c7; color: #92400e; }
+  .p-fl { background: #e0f2fe; color: #075985; }
+  .p-wall { background: var(--wall-bg); color: var(--wall-fg); }
+  .p-chair { background: var(--chair-bg); color: var(--chair-fg); }
+  .p-cat { background: #f1f5f9; color: #475569; font-weight: 700; }
+
+  /* Batch Cards */
+  .batch-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 16px; margin-bottom: 16px;
+  }
+  .batch-hd {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: 8px; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--line);
+  }
+  .batch-hd h2 { margin: 0; font-size: 18px; font-weight: 900; color: var(--ink); }
+  .batch-cue { font-size: 12.5px; font-weight: 700; color: #92400e; background: #fffbeb; padding: 4px 10px; border-radius: 8px; border: 1px solid #fde68a; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .circ-box { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .circ-hd {
+    padding: 10px 13px; font-weight: 800; font-size: 14px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .circ-a .circ-hd { background: var(--fqme-soft); color: var(--fqme-dark); border-bottom: 1px solid #c6dfd0; }
+  .circ-b-w .circ-hd { background: var(--women-soft); color: #831843; border-bottom: 1px solid #fbcfe8; }
+  .circ-b-m .circ-hd { background: var(--men-soft); color: #0c4a6e; border-bottom: 1px solid #bae6fd; }
+  .circ-done { padding: 24px 14px; text-align: center; color: var(--muted); font-size: 13.5px; background: #f8fafc; }
+
+  .grp-lbl {
+    padding: 6px 13px; font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+    display: flex; justify-content: space-between;
+  }
+  .grp-wall { background: #f0fdf4; color: var(--wall-fg); border-bottom: 1px solid #dcfce7; }
+  .grp-chair { background: #fffbeb; color: var(--chair-fg); border-top: 1px solid #fde68a; border-bottom: 1px solid #fef3c7; }
+
+  .ath-row {
+    display: grid; grid-template-columns: 44px 1fr auto; gap: 8px; align-items: center;
+    padding: 8px 13px; border-bottom: 1px solid #f1f5f9;
+  }
+  .ath-row:last-child { border-bottom: 0; }
+  .ath-row.open { color: #94a3b8; font-style: italic; background: #fafafa; }
+  .b-badge {
+    display: inline-block; text-align: center; padding: 3px 0; width: 38px;
+    border-radius: 7px; font-weight: 900; font-size: 13px; background: #f1f5f9; color: var(--ink);
+  }
+  .ath-name { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+  .ath-cat { font-size: 11.5px; color: var(--muted); margin-left: 5px; font-weight: 600; }
+  .ath-seq { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #64748b; }
+
+  /* Rotation Matrix */
+  .mx-wrap { overflow-x: auto; }
+  table.mx { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 760px; }
+  table.mx th {
+    padding: 8px 5px; text-align: center; font-size: 11.5px; font-weight: 800;
+    background: #f1f5f9; color: var(--ink); border-bottom: 2px solid #cbd5e1;
+  }
+  table.mx td { padding: 6px 4px; text-align: center; border-bottom: 1px solid #e2e8f0; }
+  table.mx tr.w-row td { background: #f0fdf4; }
+  table.mx tr.c-row td { background: #fffbeb; }
+  table.mx td.dim { background: #f8fafc !important; color: #cbd5e1; }
+  .mx-w { font-weight: 800; color: var(--ink); font-size: 12px; }
+  .mx-c { font-size: 10.5px; color: #92400e; }
+
+  /* Judge Clipboard Cards */
+  .j-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  @media (max-width: 960px) { .j-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .j-grid { grid-template-columns: 1fr; } }
+  .j-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 10px 11px; break-inside: avoid;
+  }
+  .j-card h3 {
+    margin: 0 0 8px; padding-bottom: 5px; border-bottom: 2px solid var(--line);
+    font-size: 15px; font-weight: 900; display: flex; justify-content: space-between;
+  }
+  .j-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 3.5px 0; border-bottom: 1px dashed #e2e8f0; font-size: 12px;
+  }
+  .j-item.b-sep { border-top: 2px solid #cbd5e1; margin-top: 4px; padding-top: 6px; }
+  .j-t { font-family: ui-monospace, monospace; font-weight: 800; color: var(--fqme-dark); margin-right: 6px; font-size: 11.5px; }
+  .j-v { font-size: 10px; font-weight: 700; color: #64748b; }
+
+  /* Progressive disclosure settings footer */
+  details.settings {
+    margin-top: 18px; background: var(--card); border: 1px solid var(--line);
+    border-radius: 10px; padding: 10px 14px; font-size: 12.5px; color: var(--muted);
+  }
+  details.settings summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+  .set-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 10px; }
+  .set-row input, .set-row select {
+    padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12.5px; font-weight: 700;
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .hero { background: #fff; color: #000; border-bottom: 2px solid #000; padding: 8px 0; }
+    .hero .sub { color: #333; }
+    .hero-act, .search-box, .batch-tabs, .toolbar, details.settings { display: none !important; }
+    .batch-card { border: 1px solid #cbd5e1; padding: 10px; break-inside: avoid; }
+    .j-grid { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <h1 id="tTitle">LSEQ Bloc 1 — Ordre de passage</h1>
+      <div class="sub" id="tSub">Rose Bloc Longueuil · 19 déc. 2026 · 5 min ON / 10 s transfert · 50 min par vague</div>
+    </div>
+    <div class="hero-act">
+      <button class="h-btn" id="btnLang" type="button">EN</button>
+      <button class="h-btn" onclick="window.print()" type="button" id="btnPrint">Imprimer</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="search-box">
+    <div class="search-row">
+      <input class="search-inp" id="searchInp" type="search" autocomplete="off" placeholder="Trouver mon nom (ex: Anabelle, Oscar, Damian)..." />
+      <button class="clear-btn" id="btnClear" type="button">✕</button>
+    </div>
+    <div class="my-results" id="myResults"></div>
+  </section>
+
+  <nav class="batch-tabs" id="batchTabs"></nav>
+
+  <div class="toolbar">
+    <div class="seg" id="viewSeg">
+      <button class="active" data-v="batches" id="vBatches">Vagues</button>
+      <button data-v="matrix" id="vMatrix">Rotations (5 min)</button>
+      <button data-v="judges" id="vJudges">Fiches juges (10 blocs)</button>
+    </div>
+    <button class="all-toggle" id="btnShowAll" type="button">Afficher les 4 vagues</button>
+  </div>
+
+  <div id="content"></div>
+
+  <details class="settings">
+    <summary id="tSettings">Paramètres horaire (organisation)</summary>
+    <div class="set-row">
+      <label><span id="tStartLbl">Départ Vague 1 :</span> <input id="startInp" type="time" value="17:00" /></label>
+      <label><span id="tClockLbl">Cycle :</span>
+        <select id="cycleSel">
+          <option value="300" selected>5:00 (4:50 grimpe + 10 s transfert · 50 min/vague)</option>
+          <option value="310">5:10 (5:00 grimpe + 10 s transfert · 51m40/vague)</option>
+        </select>
+      </label>
+    </div>
+  </details>
+</main>
+
+<script>
+const BATCHES = [{"num": 1, "onsight": true, "fr_fmt": "À vue", "en_fmt": "Onsight", "fr_a": "10 Hommes", "en_a": "10 Men", "fr_b": "10 Femmes (Sr/Jr/A)", "en_b": "10 Women (Sr/Jr/A)", "b_women": true, "A": [{"role": "WALL", "sb": 1, "b": "A1", "seq": "A1→A2→A3→A4→A5", "name": "Émile Aubin", "sex": "M", "cat": "U17", "open": false}, {"role": "WALL", "sb": 2, "b": "A2", "seq": "A2→A3→A4→A5→A1", "name": "Victor Baudrand", "sex": "M", "cat": "Senior", "open": false}, {"role": "WALL", "sb": 3, "b": "A3", "seq": "A3→A4→A5→A1→A2", "name": "Oscar Baudrand", "sex": "M", "cat": "Senior", "open": false}, {"role": "WALL", "sb": 4, "b": "A4", "seq": "A4→A5→A1→A2→A3", "name": "Nicolas Arteau", "sex": "M", "cat": "U17", "open": false}, {"role": "WALL", "sb": 5, "b": "A5", "seq": "A5→A1→A2→A3→A4", "name": "Grayson Kenny", "sex": "M", "cat": "U19", "open": false}, {"role": "CHAIR", "sb": 1, "b": "A1", "seq": "A1→A2→A3→A4→A5", "name": "Miles Skoryna", "sex": "M", "cat": "U19", "open": false}, {"role": "CHAIR", "sb": 2, "b": "A2", "seq": "A2→A3→A4→A5→A1", "name": "Matthew Rodriguez", "sex": "M", "cat": "Senior", "open": false}, {"role": "CHAIR", "sb": 3, "b": "A3", "seq": "A3→A4→A5→A1→A2", "name": "Louka Boivin", "sex": "M", "cat": "U21", "open": false}, {"role": "CHAIR", "sb": 4, "b": "A4", "seq": "A4→A5→A1→A2→A3", "name": "Mathieu Bonneville", "sex": "M", "cat": "U21", "open": false}, {"role": "CHAIR", "sb": 5, "b": "A5", "seq": "A5→A1→A2→A3→A4", "name": "Antoine Caron", "sex": "M", "cat": "U21", "open": false}], "B": [{"role": "WALL", "sb": 1, "b": "B1", "seq": "B1→B2→B3→B4→B5", "name": "Imalie Pilote-Jetté", "sex": "F", "cat": "U21", "open": false}, {"role": "WALL", "sb": 2, "b": "B2", "seq": "B2→B3→B4→B5→B1", "name": "Livia Dancette", "sex": "F", "cat": "U21", "open": false}, {"role": "WALL", "sb": 3, "b": "B3", "seq": "B3→B4→B5→B1→B2", "name": "Anabelle Gonthier", "sex": "F", "cat": "U19", "open": false}, {"role": "WALL", "sb": 4, "b": "B4", "seq": "B4→B5→B1→B2→B3", "name": "Alissa Pilote-Jetté", "sex": "F", "cat": "U17", "open": false}, {"role": "WALL", "sb": 5, "b": "B5", "seq": "B5→B1→B2→B3→B4", "name": "Anaïs Trahan", "sex": "F", "cat": "U19", "open": false}, {"role": "CHAIR", "sb": 1, "b": "B1", "seq": "B1→B2→B3→B4→B5", "name": "Ashley Mazariego Morrisseau", "sex": "F", "cat": "U19", "open": false}, {"role": "CHAIR", "sb": 2, "b": "B2", "seq": "B2→B3→B4→B5→B1", "name": "Mai-Anh Leclerc", "sex": "F", "cat": "U19", "open": false}, {"role": "CHAIR", "sb": 3, "b": "B3", "seq": "B3→B4→B5→B1→B2", "name": "Sabrina Thayer-Head", "sex": "F", "cat": "Senior", "open": false}, {"role": "CHAIR", "sb": 4, "b": "B4", "seq": "B4→B5→B1→B2→B3", "name": "Charlotte Rivera", "sex": "F", "cat": "U19", "open": false}, {"role": "CHAIR", "sb": 5, "b": "B5", "seq": "B5→B1→B2→B3→B4", "name": "Juliette Revenaz", "sex": "F", "cat": "U19", "open": false}]}, {"num": 2, "onsight": false, "fr_fmt": "Flash", "en_fmt": "Flash", "fr_a": "10 Hommes", "en_a": "10 Men", "fr_b": "10 Femmes (U15–U19)", "en_b": "10 Women (U15–U19)", "b_women": true, "A": [{"role": "WALL", "sb": 1, "b": "A1", "seq": "A1→A2→A3→A4→A5", "name": "Joseph Savoie-Lacasse", "sex": "M", "cat": "Senior", "open": false}, {"role": "WALL", "sb": 2, "b": "A2", "seq": "A2→A3→A4→A5→A1", "name": "Julien Drolet", "sex": "M", "cat": "U17", "open": false}, {"role": "WALL", "sb": 3, "b": "A3", "seq": "A3→A4→A5→A1→A2", "name": "Paul Ribouillault", "sex": "M", "cat": "U19", "open": false}, {"role": "WALL", "sb": 4, "b": "A4", "seq": "A4→A5→A1→A2→A3", "name": "Antoine Guillemette", "sex": "M", "cat": "U21", "open": false}, {"role": "WALL", "sb": 5, "b": "A5", "seq": "A5→A1→A2→A3→A4", "name": "Nino Bellwald", "sex": "M", "cat": "Senior", "open": false}, {"role": "CHAIR", "sb": 1, "b": "A1", "seq": "A1→A2→A3→A4→A5", "name": "Mathéo Lorette", "sex": "M", "cat": "U21", "open": false}, {"role": "CHAIR", "sb": 2, "b": "A2", "seq": "A2→A3→A4→A5→A1", "name": "Jérémie Régnier", "sex": "M", "cat": "U21", "open": false}, {"role": "CHAIR", "sb": 3, "b": "A3", "seq": "A3→A4→A5→A1→A2", "name": "Antonin Lastère", "sex": "M", "cat": "U19", "open": false}, {"role": "CHAIR", "sb": 4, "b": "A4", "seq": "A4→A5→A1→A2→A3", "name": "Alexis Thérien", "sex": "M", "cat": "U19", "open": false}, {"role": "CHAIR", "sb": 5, "b": "A5", "seq": "A5→A1→A2→A3→A4", "name": "Alexis Levasseur", "sex": "M", "cat": "U19", "open": false}], "B": [{"role": "WALL", "sb": 1, "b": "B1", "seq": "B1→B2→B3→B4→B5", "name": "Nina Skoryna", "sex": "F", "cat": "U17", "open": false}, {"role": "WALL", "sb": 2, "b": "B2", "seq": "B2→B3→B4→B5→B1", "name": "Adèle Laplante", "sex": "F", "cat": "U17", "open": false}, {"role": "WALL", "sb": 3, "b": "B3", "seq": "B3→B4→B5→B1→B2", "name": "Emma Pronovost", "sex": "F", "cat": "U19", "open": false}, {"role": "WALL", "sb": 4, "b": "B4", "seq": "B4→B5→B1→B2→B3", "name": "Salomé Trahan", "sex": "F", "cat": "U17", "open": false}, {"role": "WALL", "sb": 5, "b": "B5", "seq": "B5→B1→B2→B3→B4", "name": "Félixe Cameron-Langlois", "sex": "F", "cat": "U15", "open": false}, {"role": "CHAIR", "sb": 1, "b": "B1", "seq": "B1→B2→B3→B4→B5", "name": "Lily Yum", "sex": "F", "cat": "U17", "open": false}, {"role": "CHAIR", "sb": 2, "b": "B2", "seq": "B2→B3→B4→B5→B1", "name": "Nathalie Sao-Sylvain", "sex": "F", "cat": "U17", "open": false}, {"role": "CHAIR", "sb": 3, "b": "B3", "seq": "B3→B4→B5→B1→B2", "name": "Lua De Leon-Chiarotto", "sex": "F", "cat": "U15", "open": false}, {"role": "CHAIR", "sb": 4, "b": "B4", "seq": "B4→B5→B1→B2→B3", "name": "Éva-Fei Brouillard", "sex": "F", "cat": "U17", "open": false}, {"role": "CHAIR", "sb": 5, "b": "B5", "seq": "B5→B1→B2→B3→B4", "name": "Coline Beuque", "sex": "F", "cat": "U17", "open": false}]}, {"num": 3, "onsight": false, "fr_fmt": "Flash", "en_fmt": "Flash", "fr_a": "Terminé", "en_a": "Done", "fr_b": "10 Hommes (Open/U19–U17)", "en_b": "10 Men (Open/U19–U17)", "b_women": false, "A": null, "B": [{"role": "WALL", "sb": 1, "b": "B1", "seq": "B1→B2→B3→B4→B5", "name": "Jascha Kuehn", "sex": "M", "cat": "U17", "open": false}, {"role": "WALL", "sb": 2, "b": "B2", "seq": "B2→B3→B4→B5→B1", "name": "Samuel Di Chiara", "sex": "M", "cat": "U17", "open": false}, {"role": "WALL", "sb": 3, "b": "B3", "seq": "B3→B4→B5→B1→B2", "name": "Thomas Sao-Sylvain", "sex": "M", "cat": "U17", "open": false}, {"role": "WALL", "sb": 4, "b": "B4", "seq": "B4→B5→B1→B2→B3", "name": "Gabriel Beausoleil", "sex": "M", "cat": "U19", "open": false}, {"role": "WALL", "sb": 5, "b": "B5", "seq": "B5→B1→B2→B3→B4", "name": "David Coté", "sex": "M", "cat": "U19", "open": false}, {"role": "CHAIR", "sb": 1, "b": "B1", "seq": "B1→B2→B3→B4→B5", "name": "Rémi Charbonneau", "sex": "M", "cat": "U17", "open": false}, {"role": "CHAIR", "sb": 2, "b": "B2", "seq": "B2→B3→B4→B5→B1", "name": "Mathys Gogot", "sex": "M", "cat": "U17", "open": false}, {"role": "CHAIR", "sb": 3, "b": "B3", "seq": "B3→B4→B5→B1→B2", "name": "Théandre Legrand", "sex": "M", "cat": "U19", "open": false}, {"role": "CHAIR", "sb": 4, "b": "B4", "seq": "B4→B5→B1→B2→B3", "name": "Éloi Waldhart", "sex": "M", "cat": "U17", "open": false}, {"role": "CHAIR", "sb": 5, "b": "B5", "seq": "B5→B1→B2→B3→B4", "name": "Merlin Hainneville-Pellerin", "sex": "M", "cat": "Open", "open": false}]}, {"num": 4, "onsight": false, "fr_fmt": "Flash", "en_fmt": "Flash", "fr_a": "Terminé", "en_a": "Done", "fr_b": "9 Hommes (U17–U15)", "en_b": "9 Men (U17–U15)", "b_women": false, "A": null, "B": [{"role": "WALL", "sb": 1, "b": "B1", "seq": "B1→B2→B3→B4→B5", "name": "Ezra Bruton", "sex": "M", "cat": "U15", "open": false}, {"role": "WALL", "sb": 2, "b": "B2", "seq": "B2→B3→B4→B5→B1", "name": "Rowan Turner-Matthews", "sex": "M", "cat": "U15", "open": false}, {"role": "WALL", "sb": 3, "b": "B3", "seq": "B3→B4→B5→B1→B2", "name": "Noah Roberts", "sex": "M", "cat": "U17", "open": false}, {"role": "WALL", "sb": 4, "b": "B4", "seq": "B4→B5→B1→B2→B3", "name": "Mikaël Savard", "sex": "M", "cat": "U17", "open": false}, {"role": "WALL", "sb": 5, "b": "B5", "seq": "B5→B1→B2→B3→B4", "name": "Malik Lortie", "sex": "M", "cat": "U17", "open": false}, {"role": "CHAIR", "sb": 1, "b": "B1", "seq": "B1→B2→B3→B4→B5", "name": "Tristan Turner-Matthews", "sex": "M", "cat": "U15", "open": false}, {"role": "CHAIR", "sb": 2, "b": "B2", "seq": "B2→B3→B4→B5→B1", "name": "Damian Brumer", "sex": "M", "cat": "U15", "open": false}, {"role": "CHAIR", "sb": 3, "b": "B3", "seq": "B3→B4→B5→B1→B2", "name": "Antoine Massicotte", "sex": "M", "cat": "U17", "open": false}, {"role": "CHAIR", "sb": 4, "b": "B4", "seq": "B4→B5→B1→B2→B3", "name": "Pierre Gaudet", "sex": "M", "cat": "U17", "open": false}, {"role": "CHAIR", "sb": 5, "b": "B5", "seq": "B5→B1→B2→B3→B4", "name": "", "sex": "", "cat": "", "open": true}]}];
+
+const I18N = {
+  fr: {
+    title: 'LSEQ Bloc 1 — Ordre de passage',
+    sub: 'Rose Bloc Longueuil · 19 déc. 2026 · 5 min ON / 10 s transfert · 50 min par vague',
+    langBtn: 'EN', printBtn: 'Imprimer',
+    searchPh: 'Trouver mon nom (ex: Anabelle, Oscar, Damian)...',
+    vBatches: 'Vagues', vMatrix: 'Rotations (5 min)', vJudges: 'Fiches juges (10 blocs)',
+    showAll: 'Afficher les 4 vagues', showOne: 'Afficher 1 vague',
+    batch: 'Vague', wall: 'SUR LE MUR', chair: 'SUR LA CHAISE',
+    wallShort: 'MUR', chairShort: 'CHAISE',
+    onsightCue: 'Format À vue : chaises dos au mur',
+    flashCue: 'Format Flash : observation permise',
+    doneA: 'Circuit A terminé (vagues 1 et 2 complétées)',
+    openSlot: 'Place libre',
+    myStart: 'Départ', mySeq: 'Ordre des 5 blocs',
+    settings: 'Paramètres horaire (organisation)', startLbl: 'Départ Vague 1 :', clockLbl: 'Cycle :',
+    time: 'Heure', rot: 'Rot.', chairPre: 'Chaise :', exitTxt: 'Fin',
+    climbs: 'grimpeurs', noMatch: 'Aucun athlète trouvé.',
+  },
+  en: {
+    title: 'LSEQ Boulder 1 — Running Order',
+    sub: 'Rose Bloc Longueuil · Dec 19, 2026 · 5 min ON / 10 s transfer · 50 min per batch',
+    langBtn: 'FR', printBtn: 'Print',
+    searchPh: 'Find my name (e.g. Anabelle, Oscar, Damian)...',
+    vBatches: 'Batches', vMatrix: '5-Min Rotations', vJudges: 'Judge Cards (10)',
+    showAll: 'Show all 4 batches', showOne: 'Show 1 batch',
+    batch: 'Batch', wall: 'ON WALL', chair: 'ON CHAIR',
+    wallShort: 'WALL', chairShort: 'CHAIR',
+    onsightCue: 'Onsight format: chairs back to wall',
+    flashCue: 'Flash format: watching allowed',
+    doneA: 'Circuit A complete (Batches 1 & 2 finished)',
+    openSlot: 'Open slot',
+    myStart: 'Start', mySeq: 'Your 5 boulders',
+    settings: 'Schedule settings (organizers)', startLbl: 'Batch 1 Start:', clockLbl: 'Cycle:',
+    time: 'Time', rot: 'Rot.', chairPre: 'Chair:', exitTxt: 'Done',
+    climbs: 'climbs', noMatch: 'No athlete found.',
+  },
+};
+
+let state = { lang: 'fr', startMin: 17 * 60, cycleSec: 300, view: 'batches', activeBatch: 1, showAll: false, query: '' };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+function fmtSec(totalSec) {
+  const s = ((totalSec % 86400) + 86400) % 86400;
+  const hh = Math.floor(s / 3600), mm = Math.floor((s % 3600) / 60), ss = s % 60;
+  return ss === 0 ? `${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}` : `${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}:${String(ss).padStart(2,'0')}`;
+}
+
+function shortNm(nm) {
+  if (!nm) return '—';
+  const ps = nm.split(' ');
+  return ps.length > 1 ? `${ps[0]} ${ps[1][0]}.` : nm;
+}
+
+function buildTicks(slots) {
+  if (!slots) return null;
+  const W = slots.slice(0, 5), C = slots.slice(5, 10);
+  const out = [];
+  for (let k = 0; k < 10; k++) {
+    const r = Math.floor(k / 2);
+    if (k % 2 === 0) out.push({ k, grp: 'W', wall: [0,1,2,3,4].map(b => W[(b-r+5)%5]), chair: [0,1,2,3,4].map(b => C[(b-r+5)%5]) });
+    else out.push({ k, grp: 'C', wall: [0,1,2,3,4].map(b => C[(b-r+5)%5]), chair: r < 4 ? [0,1,2,3,4].map(b => W[(b-r-1+5)%5]) : [null,null,null,null,null] });
+  }
+  return out;
+}
+
+function renderSearch() {
+  const t = I18N[state.lang];
+  const box = document.getElementById('myResults');
+  const q = norm(state.query.trim());
+  document.getElementById('btnClear').style.display = q ? 'inline-block' : 'none';
+  if (!q) { box.innerHTML = ''; return; }
+  const bDur = state.cycleSec * 10;
+  const hits = [];
+  BATCHES.forEach((bt, bi) => {
+    const t0 = state.startMin * 60 + bi * bDur;
+    ['A', 'B'].forEach(ck => {
+      if (!bt[ck]) return;
+      bt[ck].forEach(s => {
+        if (!s.open && norm(s.name).includes(q)) {
+          const isW = s.role === 'WALL';
+          const steps = [0,1,2,3,4].map(r => {
+            const tick = isW ? r * 2 : r * 2 + 1;
+            const bNum = ((s.sb - 1 + r) % 5) + 1;
+            return { time: fmtSec(t0 + tick * state.cycleSec), bloc: `${ck}${bNum}` };
+          });
+          hits.push({ bt, ck, s, t0, t1: t0 + bDur, steps });
+        }
+      });
+    });
+  });
+  if (!hits.length) {
+    box.innerHTML = `<div style="font-size:13px;color:#64748b;padding:4px 2px">${t.noMatch}</div>`;
+    return;
+  }
+  box.innerHTML = hits.slice(0, 6).map(h => {
+    const fmt = state.lang === 'fr' ? h.bt.fr_fmt : h.bt.en_fmt;
+    const posTxt = h.s.role === 'WALL' ? `${t.wallShort} ${h.s.b}` : `${t.chairShort} ${h.s.b}`;
+    const posCls = h.s.role === 'WALL' ? 'p-wall' : 'p-chair';
+    return `<div class="my-card">
+      <div class="my-top">
+        <div class="my-name">${esc(h.s.name)} <span class="pill p-cat">${esc(h.s.cat)}</span></div>
+        <div style="font-weight:800;font-size:14px;color:#153423">${t.batch} ${h.bt.num} · ${fmtSec(h.t0)} – ${fmtSec(h.t1)}</div>
+      </div>
+      <div class="my-pills">
+        <span class="pill ${posCls}">${t.myStart}: ${posTxt}</span>
+        <span class="pill ${h.bt.onsight?'p-os':'p-fl'}">Circuit ${h.ck} · ${esc(fmt)}</span>
+      </div>
+      <div class="my-steps">${h.steps.map(st => `<div class="my-step"><div class="t">${st.time}</div><div class="b">${st.bloc}</div></div>`).join('')}</div>
+      ${h.bt.onsight ? `<div class="my-cue">${t.onsightCue}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function renderTabs() {
+  const t = I18N[state.lang];
+  const bDur = state.cycleSec * 10;
+  document.getElementById('batchTabs').innerHTML = BATCHES.map((bt, bi) => {
+    const t0 = state.startMin * 60 + bi * bDur, t1 = t0 + bDur;
+    const fmt = state.lang === 'fr' ? bt.fr_fmt : bt.en_fmt;
+    const subA = state.lang === 'fr' ? bt.fr_a : bt.en_a;
+    const subB = state.lang === 'fr' ? bt.fr_b : bt.en_b;
+    const active = !state.showAll && state.activeBatch === bt.num;
+    return `<button class="btab ${active?'active':''}" data-b="${bt.num}" type="button">
+      <div class="btab-top"><span class="btab-num">${t.batch} ${bt.num}</span><span class="pill ${bt.onsight?'p-os':'p-fl'}">${esc(fmt)}</span></div>
+      <div class="btab-time">${fmtSec(t0)} – ${fmtSec(t1)}</div>
+      <div class="btab-sub">A: ${esc(subA)} · B: ${esc(subB)}</div>
+    </button>`;
+  }).join('');
+  document.querySelectorAll('#batchTabs .btab').forEach(btn => btn.addEventListener('click', () => {
+    state.activeBatch = Number(btn.getAttribute('data-b'));
+    state.showAll = false;
+    render();
+  }));
+}
+
+function renderCircuitCard(bt, ck, t0) {
+  const t = I18N[state.lang];
+  const slots = bt[ck];
+  const cls = ck === 'A' ? 'circ-a' : (bt.b_women ? 'circ-b-w' : 'circ-b-m');
+  const sub = ck === 'A' ? (state.lang === 'fr' ? bt.fr_a : bt.en_a) : (state.lang === 'fr' ? bt.fr_b : bt.en_b);
+  if (!slots) {
+    return `<div class="circ-box ${cls}"><div class="circ-hd"><span>Circuit A</span><span>${esc(sub)}</span></div><div class="circ-done">${t.doneA}</div></div>`;
+  }
+  const tWall = fmtSec(t0), tChair = fmtSec(t0 + state.cycleSec);
+  const mkRows = arr => arr.map(s => `<div class="ath-row ${s.open?'open':''}">
+    <span class="b-badge">${s.b}</span>
+    <div><span class="ath-name">${s.open ? t.openSlot : esc(s.name)}</span>${!s.open ? `<span class="ath-cat">${esc(s.cat)}</span>` : ''}</div>
+    <span class="ath-seq">${s.seq}</span>
+  </div>`).join('');
+  return `<div class="circ-box ${cls}">
+    <div class="circ-hd"><span>Circuit ${ck}</span><span style="font-size:12px;opacity:.85">${esc(sub)}</span></div>
+    <div class="grp-lbl grp-wall"><span>${t.wall}</span><span>${tWall}</span></div>
+    ${mkRows(slots.slice(0, 5))}
+    <div class="grp-lbl grp-chair"><span>${t.chair}</span><span>${tChair}</span></div>
+    ${mkRows(slots.slice(5, 10))}
+  </div>`;
+}
+
+function renderBatches() {
+  const t = I18N[state.lang];
+  const bDur = state.cycleSec * 10;
+  const list = state.showAll ? BATCHES : BATCHES.filter(b => b.num === state.activeBatch);
+  return list.map(bt => {
+    const bi = bt.num - 1, t0 = state.startMin * 60 + bi * bDur, t1 = t0 + bDur;
+    const fmt = state.lang === 'fr' ? bt.fr_fmt : bt.en_fmt;
+    return `<section class="batch-card">
+      <div class="batch-hd">
+        <h2>${t.batch} ${bt.num} · ${fmtSec(t0)} – ${fmtSec(t1)} <span class="pill ${bt.onsight?'p-os':'p-fl'}" style="vertical-align:2px">${esc(fmt)}</span></h2>
+        <span class="batch-cue" style="${bt.onsight?'':'background:#f0f9ff;border-color:#bae6fd;color:#075985'}">${bt.onsight ? t.onsightCue : t.flashCue}</span>
+      </div>
+      <div class="grid-2">${renderCircuitCard(bt, 'A', t0)}${renderCircuitCard(bt, 'B', t0)}</div>
+    </section>`;
+  }).join('');
+}
+
+function renderMatrix() {
+  const t = I18N[state.lang];
+  const bDur = state.cycleSec * 10;
+  const list = state.showAll ? BATCHES : BATCHES.filter(b => b.num === state.activeBatch);
+  return list.map(bt => {
+    const bi = bt.num - 1, t0 = state.startMin * 60 + bi * bDur;
+    const tA = buildTicks(bt.A), tB = buildTicks(bt.B);
+    const fmt = state.lang === 'fr' ? bt.fr_fmt : bt.en_fmt;
+    const rows = [0,1,2,3,4,5,6,7,8,9].map(k => {
+      const tkSec = t0 + k * state.cycleSec;
+      const cell = (tk, j) => {
+        if (!tk) return `<td class="dim">—</td>`;
+        const w = tk.wall[j], c = tk.chair[j];
+        const wTxt = w.open ? '—' : shortNm(w.name);
+        const cTxt = !c ? t.exitTxt : (c.open ? '—' : shortNm(c.name));
+        return `<td><div class="mx-w">${esc(wTxt)}</div><div class="mx-c">${t.chairPre} ${esc(cTxt)}</div></td>`;
+      };
+      return `<tr class="${k%2===0?'w-row':'c-row'}">
+        <td style="font-weight:900">${fmtSec(tkSec)}</td>
+        <td><span class="pill ${k%2===0?'p-wall':'p-chair'}">R${k+1}</span></td>
+        ${[0,1,2,3,4].map(j => cell(tA ? tA[k] : null, j)).join('')}
+        ${[0,1,2,3,4].map(j => cell(tB[k], j)).join('')}
+      </tr>`;
+    }).join('');
+    return `<section class="batch-card">
+      <div class="batch-hd"><h2>${t.batch} ${bt.num} · ${fmtSec(t0)} – ${fmtSec(t0 + bDur)} <span class="pill ${bt.onsight?'p-os':'p-fl'}">${esc(fmt)}</span></h2></div>
+      <div class="mx-wrap"><table class="mx"><thead><tr>
+        <th>${t.time}</th><th>${t.rot}</th>
+        <th style="background:#edf5f0;color:#153423">A1</th><th style="background:#edf5f0;color:#153423">A2</th><th style="background:#edf5f0;color:#153423">A3</th><th style="background:#edf5f0;color:#153423">A4</th><th style="background:#edf5f0;color:#153423">A5</th>
+        <th style="background:${bt.b_women?'#fdf2f8':'#f0f9ff'};color:${bt.b_women?'#831843':'#0c4a6e'}">B1</th>
+        <th style="background:${bt.b_women?'#fdf2f8':'#f0f9ff'};color:${bt.b_women?'#831843':'#0c4a6e'}">B2</th>
+        <th style="background:${bt.b_women?'#fdf2f8':'#f0f9ff'};color:${bt.b_women?'#831843':'#0c4a6e'}">B3</th>
+        <th style="background:${bt.b_women?'#fdf2f8':'#f0f9ff'};color:${bt.b_women?'#831843':'#0c4a6e'}">B4</th>
+        <th style="background:${bt.b_women?'#fdf2f8':'#f0f9ff'};color:${bt.b_women?'#831843':'#0c4a6e'}">B5</th>
+      </tr></thead><tbody>${rows}</tbody></table></div>
+    </section>`;
+  }).join('');
+}
+
+function renderJudges() {
+  const t = I18N[state.lang];
+  const bDur = state.cycleSec * 10;
+  const mkCirc = (ck, accent) => {
+    const cards = [0,1,2,3,4].map(j => {
+      const items = [];
+      let prevB = null;
+      BATCHES.forEach((bt, bi) => {
+        const ticks = buildTicks(bt[ck]);
+        if (!ticks) return;
+        const t0 = state.startMin * 60 + bi * bDur;
+        ticks.forEach((tk, k) => {
+          const a = tk.wall[j];
+          if (a && !a.open) {
+            const sep = (prevB !== null && prevB !== bt.num) ? 'b-sep' : '';
+            prevB = bt.num;
+            items.push(`<div class="j-item ${sep}"><span><span class="j-t">${fmtSec(t0 + k * state.cycleSec)}</span>${esc(shortNm(a.name))}</span><span class="j-v">V${bt.num}</span></div>`);
+          }
+        });
+      });
+      return `<div class="j-card" style="border-top:3px solid ${accent}"><h3><span>${ck}${j+1}</span><span style="font-size:11px;color:#64748b">${items.length}</span></h3>${items.join('')}</div>`;
+    }).join('');
+    return `<section class="batch-card"><div class="batch-hd"><h2>Circuit ${ck} (${ck}1–${ck}5)</h2></div><div class="j-grid">${cards}</div></section>`;
+  };
+  return mkCirc('A', '#296845') + mkCirc('B', '#0369a1');
+}
+
+function render() {
+  const t = I18N[state.lang];
+  document.documentElement.lang = state.lang;
+  document.getElementById('tTitle').textContent = t.title;
+  document.getElementById('tSub').textContent = t.sub;
+  document.getElementById('btnLang').textContent = t.langBtn;
+  document.getElementById('btnPrint').textContent = t.printBtn;
+  document.getElementById('searchInp').placeholder = t.searchPh;
+  document.getElementById('vBatches').textContent = t.vBatches;
+  document.getElementById('vMatrix').textContent = t.vMatrix;
+  document.getElementById('vJudges').textContent = t.vJudges;
+  document.getElementById('tSettings').textContent = t.settings;
+  document.getElementById('tStartLbl').textContent = t.startLbl;
+  document.getElementById('tClockLbl').textContent = t.clockLbl;
+
+  const btnAll = document.getElementById('btnShowAll');
+  btnAll.style.display = state.view === 'judges' ? 'none' : 'inline-block';
+  btnAll.textContent = state.showAll ? t.showOne : t.showAll;
+  btnAll.classList.toggle('active', state.showAll);
+
+  renderSearch();
+  renderTabs();
+  const box = document.getElementById('content');
+  if (state.view === 'batches') box.innerHTML = renderBatches();
+  else if (state.view === 'matrix') box.innerHTML = renderMatrix();
+  else box.innerHTML = renderJudges();
+}
+
+document.getElementById('btnLang').addEventListener('click', () => { state.lang = state.lang === 'fr' ? 'en' : 'fr'; render(); });
+document.getElementById('searchInp').addEventListener('input', e => { state.query = e.target.value; renderSearch(); });
+document.getElementById('btnClear').addEventListener('click', () => { state.query = ''; document.getElementById('searchInp').value = ''; renderSearch(); });
+document.getElementById('btnShowAll').addEventListener('click', () => { state.showAll = !state.showAll; render(); });
+document.querySelectorAll('#viewSeg button').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('#viewSeg button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active'); state.view = btn.getAttribute('data-v'); render();
+}));
+document.getElementById('startInp').addEventListener('change', e => {
+  const [h, m] = e.target.value.split(':').map(Number);
+  if (Number.isFinite(h) && Number.isFinite(m)) { state.startMin = h * 60 + m; render(); }
+});
+document.getElementById('cycleSel').addEventListener('change', e => { state.cycleSec = Number(e.target.value) || 300; render(); });
+
+render();
+</script>
+</body>
+</html>
