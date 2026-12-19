@@ -222,7 +222,7 @@
   <div class="hero-in">
     <div>
       <h1 id="tTitle">LSEQ Bloc 1 — Ordre de passage</h1>
-      <div class="sub" id="tSub">Rose Bloc Longueuil · 19 déc. 2026 · 5 min ON / 10 s transfert · 50 min par vague</div>
+      <div class="sub" id="tSub">Rose Bloc Longueuil · 19 déc. 2026 · Rencontre 17:00 · Départ Vague 1 : 17:30 · 5 min ON / 10 s transfert</div>
     </div>
     <div class="hero-act">
       <button class="h-btn" id="btnLang" type="button">EN</button>
@@ -256,7 +256,7 @@
   <details class="settings">
     <summary id="tSettings">Paramètres horaire (organisation)</summary>
     <div class="set-row">
-      <label><span id="tStartLbl">Départ Vague 1 :</span> <input id="startInp" type="time" value="17:00" /></label>
+      <label><span id="tStartLbl">Départ Vague 1 :</span> <input id="startInp" type="time" value="17:30" /></label>
       <label><span id="tClockLbl">Cycle :</span>
         <select id="cycleSel">
           <option value="300" selected>5:00 (4:50 grimpe + 10 s transfert · 50 min/vague)</option>
@@ -273,7 +273,7 @@ const BATCHES = [{"num": 1, "onsight": true, "fr_fmt": "À vue", "en_fmt": "Onsi
 const I18N = {
   fr: {
     title: 'LSEQ Bloc 1 — Ordre de passage',
-    sub: 'Rose Bloc Longueuil · 19 déc. 2026 · 5 min ON / 10 s transfert · 50 min par vague',
+    sub: 'Rose Bloc Longueuil · 19 déc. 2026 · Rencontre 17:00 · Départ Vague 1 : 17:30 · 5 min ON / 10 s transfert',
     langBtn: 'EN', printBtn: 'Imprimer',
     searchPh: 'Trouver mon nom (ex: Anabelle, Oscar, Damian)...',
     vBatches: 'Vagues', vMatrix: 'Rotations (5 min)', vJudges: 'Fiches juges (10 blocs)',
@@ -291,7 +291,7 @@ const I18N = {
   },
   en: {
     title: 'LSEQ Boulder 1 — Running Order',
-    sub: 'Rose Bloc Longueuil · Dec 19, 2026 · 5 min ON / 10 s transfer · 50 min per batch',
+    sub: 'Rose Bloc Longueuil · Dec 19, 2026 · Meetup 17:00 · Batch 1 Start: 17:30 · 5 min ON / 10 s transfer',
     langBtn: 'FR', printBtn: 'Print',
     searchPh: 'Find my name (e.g. Anabelle, Oscar, Damian)...',
     vBatches: 'Batches', vMatrix: '5-Min Rotations', vJudges: 'Judge Cards (10)',
@@ -309,7 +309,7 @@ const I18N = {
   },
 };
 
-let state = { lang: 'fr', startMin: 17 * 60, cycleSec: 300, view: 'batches', activeBatch: 1, showAll: false, query: '' };
+let state = { lang: 'fr', startMin: 17 * 60 + 30, cycleSec: 300, view: 'batches', activeBatch: 1, showAll: false, query: '' };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
